@@ -59,7 +59,7 @@ func Validate(sourcePath, newName string) (Validation, error) {
 	}
 	oldExt := filepath.Ext(oldName)
 	newExt := filepath.Ext(newName)
-	if oldExt == "" || newExt == "" || oldExt != newExt {
+	if oldExt == "" || newExt == "" || !extensionsCompatible(oldExt, newExt) {
 		return Validation{}, invalid("new name must preserve the source file extension")
 	}
 	if newExt != strings.ToLower(newExt) {

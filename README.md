@@ -66,6 +66,8 @@ The validator rejects path components, extension changes, generic names,
 identifier-only names, capture-device filenames, irregular whitespace,
 platform-reserved names, and canonical Unicode or case-folding collisions. It
 supports case-only renames safely through an internal temporary filename.
+The sole permitted extension normalization is an exact source `.PDF` suffix to
+the canonical lowercase `.pdf`; all other extension changes remain rejected.
 
 ## Reference repair
 

@@ -332,6 +332,26 @@ func TestBacklinkModesAndUnsupportedWarnings(t *testing.T) {
 }
 
 func TestCaseOnlyRenameAndUnsafeSources(t *testing.T) {
+	t.Run("uppercase PDF extension normalization", func(t *testing.T) {
+		vault := t.TempDir()
+		source := filepath.Join(vault, "inbox", "91003199808.PDF")
+		if err := os.MkdirAll(filepath.Dir(source), 0o750); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(source, []byte("%PDF-1.7\n"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		run := runBinary(t, binPath, t.TempDir(), nil,
+			"--root", vault, "--reason", "PDF extension normalization",
+			"inbox/91003199808.PDF", "20260720-synevo-lab-results.pdf")
+		if run.exitCode != 0 {
+			t.Fatalf("PDF normalization rename failed: %#v", run)
+		}
+		if _, err := os.Stat(filepath.Join(vault, "inbox", "20260720-synevo-lab-results.pdf")); err != nil {
+			t.Fatal(err)
+		}
+	})
+
 	t.Run("case only", func(t *testing.T) {
 		vault := t.TempDir()
 		path := filepath.Join(vault, "inbox", "CASE title.md")

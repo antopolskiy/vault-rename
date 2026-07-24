@@ -22,6 +22,9 @@ func TestValidateNames(t *testing.T) {
 		{"markdown kebab", "old.md", "portfolio-diversification.md", true},
 		{"markdown lowercase phrase", "old.md", "portfolio diversification.md", true},
 		{"non markdown slug", "old.pdf", "20260704-reference-document.pdf", false},
+		{"uppercase PDF extension normalization", "old.PDF", "20260704-reference-document.pdf", false},
+		{"mixed-case PDF extension is not normalized", "old.Pdf", "20260704-reference-document.pdf", true},
+		{"uppercase non-PDF extension is not normalized", "old.JPG", "20260704-reference-image.jpg", true},
 		{"non markdown spaces", "old.pdf", "Reference document.pdf", true},
 		{"generic", "old.md", "Untitled.md", true},
 		{"uuid", "old.md", "550e8400-e29b-41d4-a716-446655440000.md", true},
@@ -45,6 +48,16 @@ func TestValidateCaseOnly(t *testing.T) {
 	}
 	if !result.CaseOnly {
 		t.Fatal("expected case-only rename")
+	}
+}
+
+func TestValidatePDFExtensionNormalizationIsCaseOnly(t *testing.T) {
+	result, err := Validate("reference-document.PDF", "reference-document.pdf")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !result.CaseOnly {
+		t.Fatal("expected PDF extension normalization to use case-only rename handling")
 	}
 }
 
